@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 220 60% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 60% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 60% 15%;
+
+    --primary: 220 65% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 185 70% 92%;
+    --secondary-foreground: 220 60% 15%;
+
+    --muted: 210 25% 95%;
+    --muted-foreground: 220 30% 40%;
+
+    --accent: 185 85% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 25% 82%;
+    --input: 220 25% 82%;
+    --ring: 185 85% 40%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 185 85% 40%;
+
+    /* Custom tokens */
+    --section-alt: 210 30% 96%;
+    --hero-bg: 220 65% 22%;
+    --hero-fg: 0 0% 100%;
+    --focus-ring: 185 85% 45%;
+    --focus-ring-offset: 0 0% 100%;
+    --success: 150 60% 35%;
+    --success-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 220 50% 8%;
+    --foreground: 210 30% 95%;
+    --card: 220 45% 12%;
+    --card-foreground: 210 30% 95%;
+    --popover: 220 45% 12%;
+    --popover-foreground: 210 30% 95%;
+    --primary: 185 80% 50%;
+    --primary-foreground: 220 60% 10%;
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 210 30% 95%;
+    --muted: 220 25% 16%;
+    --muted-foreground: 210 20% 65%;
+    --accent: 185 70% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 25% 22%;
+    --input: 220 25% 22%;
+    --ring: 185 80% 50%;
+    --section-alt: 220 35% 12%;
+    --hero-bg: 220 55% 15%;
+    --hero-fg: 210 30% 95%;
+    --focus-ring: 185 80% 55%;
+    --focus-ring-offset: 220 50% 8%;
+    --success: 150 50% 40%;
+    --success-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.3;
+  }
+
+  /* Strong focus indicators for keyboard navigation */
+  *:focus-visible {
+    outline: 3px solid hsl(var(--focus-ring));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    @apply fixed top-0 left-0 z-50 px-6 py-3 font-semibold;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    transform: translateY(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid hsl(var(--focus-ring));
+    outline-offset: 2px;
+  }
+}
+@layer utilities {
+  .section-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.3), transparent);
+  }
+
+  .section-alt {
+    background: hsl(var(--section-alt));
+  }
+  .hero-section {
+    background: hsl(var(--hero-bg));
+    color: hsl(var(--hero-fg));
+  }
+  .text-success {
+    color: hsl(var(--success));
+  }
+  .bg-success {
+    background: hsl(var(--success));
+    color: hsl(var(--success-foreground));
+  }
+  .text-display {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold;
+  }
+  .text-heading {
+    @apply text-2xl md:text-3xl font-bold relative inline-block;
+  }
+  .text-heading::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-12 h-0.5;
+    background: hsl(var(--accent));
+    transform: translateY(6px);
+  }
+}
+
+@layer components {
+  .py-section {
+    @apply py-16 md:py-20;
+  }
+}
+
+/* Print stylesheet */
+@media print {
+  body {
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  header, .skip-link, .print\\:hidden,
+  [role="toolbar"], button, nav {
+    display: none !important;
+  }
+
+  .fixed, .sticky {
+    position: static !important;
+  }
+
+  section {
+    page-break-inside: avoid;
+    padding: 1rem 0 !important;
+  }
+
+  h1, h2, h3 {
+    color: #000 !important;
+    page-break-after: avoid;
+  }
+
+  img {
+    max-width: 200px !important;
+    height: auto !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #555;
+  }
+
+  .hero-section {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .section-alt {
+    background: #f5f5f5 !important;
+  }
+}
